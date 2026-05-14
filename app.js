@@ -111,9 +111,9 @@ const UI = {
                                     <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-lg badge-${p.categoria.toLowerCase().replace(/ /g, '-')}">
                                         ${p.categoria}
                                     </span>
-                                    <span class="text-sm font-bold text-emerald-600">$${p.precio_base} <small class="text-gray-400 font-medium">/${p.unidad}</small></span>
+                                    <span class="text-sm font-bold text-orange-600">$${p.precio_base} <small class="text-gray-400 font-medium">/${p.unidad}</small></span>
                                 </div>
-                                <h3 class="font-['Outfit'] text-lg font-bold group-hover:text-emerald-600 transition-colors">${p.nombre}</h3>
+                                <h3 class="font-['Outfit'] text-lg font-bold group-hover:text-orange-600 transition-colors">${p.nombre}</h3>
                             </div>
                         </div>
                     `).join('')}
@@ -145,7 +145,7 @@ const UI = {
 
                 <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 mb-6">
                     <h3 class="font-bold mb-4 flex items-center gap-2">
-                        <i data-lucide="calculator" class="w-5 h-5 text-emerald-500"></i> Configurar Pedido
+                        <i data-lucide="calculator" class="w-5 h-5 text-orange-500"></i> Configurar Pedido
                     </h3>
                     
                     ${p.categoria === 'Gran Formato' ? `
@@ -181,9 +181,9 @@ const UI = {
                     <div class="bg-navy text-white rounded-3xl p-4 flex items-center justify-between shadow-2xl pointer-events-auto">
                         <div class="flex flex-col">
                             <span class="text-[10px] font-bold uppercase opacity-60">Total Estimado</span>
-                            <span id="live-total" class="text-xl font-bold text-emerald-400">$${price}</span>
+                            <span id="live-total" class="text-xl font-bold text-orange-400">$${price}</span>
                         </div>
-                        <button onclick="logic.goToCheckout(${p.id})" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-2xl font-bold transition-transform active:scale-95 flex items-center gap-2">
+                        <button onclick="logic.goToCheckout(${p.id})" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-2xl font-bold transition-transform active:scale-95 flex items-center gap-2">
                             Siguiente <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -210,17 +210,17 @@ const UI = {
 
                     <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
                         <h3 class="font-bold mb-4">Cargar Arte (PDF/JPG)</h3>
-                        <div class="border-2 border-dashed border-gray-200 rounded-3xl p-8 flex flex-col items-center justify-center text-center group hover:border-emerald-500 transition-colors">
-                            <div class="p-4 bg-emerald-50 rounded-2xl mb-4 text-emerald-500">
+                        <div class="border-2 border-dashed border-gray-200 rounded-3xl p-8 flex flex-col items-center justify-center text-center group hover:border-orange-500 transition-colors">
+                            <div class="p-4 bg-orange-50 rounded-2xl mb-4 text-orange-500">
                                 <i data-lucide="upload-cloud" class="w-8 h-8"></i>
                             </div>
                             <p class="text-xs font-bold text-gray-400 uppercase">Haz clic para subir archivo</p>
                             <input type="file" id="client-file" class="hidden" onchange="logic.handleFile(this)">
-                            <p id="file-name" class="mt-2 text-sm text-emerald-600 font-medium"></p>
+                            <p id="file-name" class="mt-2 text-sm text-orange-600 font-medium"></p>
                         </div>
                     </div>
 
-                    <button onclick="logic.confirmOrder(${p.id}, ${params.total})" class="w-full bg-emerald-500 text-white py-5 rounded-3xl font-bold text-lg shadow-xl shadow-emerald-500/30 active:scale-[0.98] transition-all flex items-center justify-center gap-3">
+                    <button onclick="logic.confirmOrder(${p.id}, ${params.total})" class="w-full bg-orange-500 text-white py-5 rounded-3xl font-bold text-lg shadow-xl shadow-orange-500/30 active:scale-[0.98] transition-all flex items-center justify-center gap-3">
                         <i data-lucide="check-circle" class="w-6 h-6"></i> Confirmar y Enviar
                     </button>
                  </div>
@@ -247,7 +247,7 @@ const UI = {
                                         <span class="text-[10px] font-bold text-gray-400 uppercase">#${o.folio}</span>
                                         <h3 class="font-bold text-navy">${o.servicio}</h3>
                                     </div>
-                                    <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase ${o.estatus === 'Listo' ? 'bg-emerald-100 text-emerald-600' : 'bg-blue-100 text-blue-600'}">
+                                    <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase ${o.estatus === 'Listo' ? 'bg-orange-100 text-orange-600' : 'bg-blue-100 text-blue-600'}">
                                         ${o.estatus}
                                     </span>
                                 </div>
@@ -302,7 +302,7 @@ const UI = {
                     <!-- Inventory -->
                     <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
                         <h3 class="font-bold mb-4 flex items-center gap-2 text-navy">
-                            <i data-lucide="package" class="w-5 h-5 text-emerald-500"></i> Gestión de Precios
+                            <i data-lucide="package" class="w-5 h-5 text-orange-500"></i> Gestión de Precios
                         </h3>
                         <div class="space-y-4">
                             ${productos.map(p => `
@@ -317,7 +317,7 @@ const UI = {
                                     <div class="flex flex-col items-end gap-2">
                                         <label class="relative inline-flex items-center cursor-pointer">
                                             <input type="checkbox" ${p.activo ? 'checked' : ''} onchange="logic.updateProduct(${p.id}, 'activo', this.checked)" class="sr-only peer">
-                                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-500"></div>
                                         </label>
                                         <span class="text-[9px] font-bold uppercase text-gray-400">${p.activo ? 'Activo' : 'Oculto'}</span>
                                     </div>
