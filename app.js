@@ -7,55 +7,56 @@ const DB = {
                 whatsapp_recepcion: '521234567890'
             }));
         }
-        if (!localStorage.getItem('imprenta_productos')) {
-            localStorage.setItem('imprenta_productos', JSON.stringify([
-                { 
-                    id: 1, 
-                    nombre: 'Tarjetas de Presentación', 
-                    categoria: 'Venta Rápida', 
-                    precio_base: 250, 
-                    unidad: 'Millar', 
-                    imagen: 'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&q=80&w=800', 
-                    activo: true 
-                },
-                { 
-                    id: 2, 
-                    nombre: 'Folders Institucionales', 
-                    categoria: 'Venta Rápida', 
-                    precio_base: 15, 
-                    unidad: 'Pieza', 
-                    imagen: 'https://images.unsplash.com/photo-1606857521015-7f9fdf423740?auto=format&fit=crop&q=80&w=800', 
-                    activo: true 
-                },
-                { 
-                    id: 3, 
-                    nombre: 'Rotulación de Vehículos', 
-                    categoria: 'Gran Formato', 
-                    precio_base: 850, 
-                    unidad: 'm²', 
-                    imagen: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800', 
-                    activo: true 
-                },
-                { 
-                    id: 4, 
-                    nombre: 'Viniles para Negocios', 
-                    categoria: 'Gran Formato', 
-                    precio_base: 450, 
-                    unidad: 'm²', 
-                    imagen: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&q=80&w=800', 
-                    activo: true 
-                },
-                { 
-                    id: 5, 
-                    nombre: 'Lonas Publicitarias (Urgente)', 
-                    categoria: 'Entrega Rápida', 
-                    precio_base: 180, 
-                    unidad: 'm²', 
-                    imagen: 'https://images.unsplash.com/photo-1583508915901-b5f84c1dcde1?auto=format&fit=crop&q=80&w=800', 
-                    activo: true 
-                }
-            ]));
-        }
+        
+        // Force update products for this deployment to fix image issues
+        localStorage.setItem('imprenta_productos', JSON.stringify([
+            { 
+                id: 1, 
+                nombre: 'Tarjetas de Presentación', 
+                categoria: 'Venta Rápida', 
+                precio_base: 250, 
+                unidad: 'Millar', 
+                imagen: 'assets/business_cards_premium_1778781226317.png', 
+                activo: true 
+            },
+            { 
+                id: 2, 
+                nombre: 'Folders Institucionales', 
+                categoria: 'Venta Rápida', 
+                precio_base: 15, 
+                unidad: 'Pieza', 
+                imagen: 'assets/institutional_folders_1778781243578.png', 
+                activo: true 
+            },
+            { 
+                id: 3, 
+                nombre: 'Rotulación de Vehículos', 
+                categoria: 'Gran Formato', 
+                precio_base: 850, 
+                unidad: 'm²', 
+                imagen: 'assets/vehicle_wrap_design_1778781263125.png', 
+                activo: true 
+            },
+            { 
+                id: 4, 
+                nombre: 'Viniles para Negocios', 
+                categoria: 'Gran Formato', 
+                precio_base: 450, 
+                unidad: 'm²', 
+                imagen: 'assets/business_vinyl_decals_1778781278436.png', 
+                activo: true 
+            },
+            { 
+                id: 5, 
+                nombre: 'Lonas Publicitarias (Urgente)', 
+                categoria: 'Entrega Rápida', 
+                precio_base: 180, 
+                unidad: 'm²', 
+                imagen: 'assets/vehicle_wrap_design_1778781263125.png', // Fallback for 5th item
+                activo: true 
+            }
+        ]));
+
         if (!localStorage.getItem('imprenta_pedidos')) {
             localStorage.setItem('imprenta_pedidos', JSON.stringify([]));
         }
