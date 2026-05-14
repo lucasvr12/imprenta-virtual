@@ -1,0 +1,97 @@
+:root {
+    --navy: #0A192F;
+    --navy-light: #112240;
+    --emerald: #10B981;
+    --emerald-dark: #059669;
+    --white: #FFFFFF;
+    --bg: #F8FAFC;
+}
+
+body {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(10, 25, 47, 0.1);
+    border-radius: 10px;
+}
+
+/* Navigation Styles */
+.nav-btn.active {
+    color: var(--navy);
+    transform: translateY(-4px);
+    opacity: 1 !important;
+}
+
+.nav-btn.active i {
+    color: var(--emerald);
+    filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.4));
+}
+
+/* Card Hover Effects */
+.product-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:active {
+    transform: scale(0.96);
+}
+
+/* Glassmorphism */
+.glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Animations */
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Category Badges */
+.badge-venta-rapida { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.badge-gran-formato { background: rgba(168, 85, 247, 0.1); color: #a855f7; }
+.badge-entrega-rapida { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+
+/* Input Styles */
+input, select, textarea {
+    outline: none;
+    transition: all 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--emerald) !important;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1) !important;
+}
+
+/* Admin Dashboard Toggle */
+.admin-mode .nav-btn {
+    opacity: 0.3;
+}
+
+/* Floating Action Button for Checkout */
+.checkout-btn {
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+}
