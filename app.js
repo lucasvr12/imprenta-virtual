@@ -100,7 +100,7 @@ const UI = {
                     <h2 class="text-xl font-bold font-['Outfit']">Catálogo de Servicios</h2>
                     <span class="text-xs font-semibold px-2 py-1 bg-gray-100 rounded-full text-gray-500">${productos.length} Servicios</span>
                 </div>
-                <div class="grid grid-cols-1 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     ${productos.map(p => `
                         <div onclick="router.navigate('product', {id: ${p.id}})" class="product-card group relative bg-white rounded-3xl overflow-hidden shadow-md border border-gray-100">
                             <div class="aspect-[16/9] overflow-hidden">
@@ -177,7 +177,7 @@ const UI = {
                     `}
                 </div>
 
-                <div class="fixed bottom-24 left-0 right-0 px-6 max-w-md mx-auto pointer-events-none">
+                <div class="fixed bottom-24 left-0 right-0 px-6 w-full md:max-w-4xl lg:max-w-5xl mx-auto pointer-events-none">
                     <div class="bg-navy text-white rounded-3xl p-4 flex items-center justify-between shadow-2xl pointer-events-auto">
                         <div class="flex flex-col">
                             <span class="text-[10px] font-bold uppercase opacity-60">Total Estimado</span>
@@ -239,7 +239,7 @@ const UI = {
                         <p class="font-bold uppercase tracking-widest text-xs">No hay pedidos registrados</p>
                     </div>
                 ` : `
-                    <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         ${pedidos.map(o => `
                             <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100">
                                 <div class="flex justify-between items-start mb-3">
@@ -281,7 +281,7 @@ const UI = {
                     <button onclick="router.navigate('home')" class="p-2 bg-gray-100 rounded-xl"><i data-lucide="x" class="w-5 h-5"></i></button>
                 </div>
 
-                <div class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <!-- Global Config -->
                     <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
                         <h3 class="font-bold mb-4 flex items-center gap-2 text-navy">
